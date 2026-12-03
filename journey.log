@@ -1,0 +1,98 @@
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+FAIL landing: TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+  - waiting for getByText('before you sign the lease.').first() to be visible
+
+FAIL open live demo (guest): TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Pizza', exact: true })
+
+FAIL competitor list: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /Competitors/ }).first()
+
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+shot 11-overview @ /app/projects/null
+OK   overview (9s)
+[http 404] GET /api/v1/projects/null
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+FAIL simulation: TypeError: proj.scenarios is not iterable
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+FAIL live agents: TimeoutError: locator.waitFor: Timeout 90000ms exceeded.
+Call log:
+  - waiting for getByText('Live market simulation') to be visible
+
+[http 404] GET /api/v1/projects/null
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+FAIL live: smooth daily orders + strategy lab: TypeError: Cannot read properties of undefined (reading 'find')
+[http 404] GET /api/v1/projects/null/sites
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+sites [404]: current profit=undefined demand=undefined; top=; scanned=undefined
+[http 404] GET /api/v1/projects/null/optimize
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+optimize [404]: tested=undefined current=undefined best={}
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+FAIL best sites + optimizer: TimeoutError: locator.waitFor: Timeout 90000ms exceeded.
+Call log:
+  - waiting for getByText('Where should you open?') to be visible
+
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+FAIL decisions: TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+  - waiting for getByText('What could make this result wrong?') to be visible
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: kitne competitors hain? -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: what is my profit -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: what is the break even -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: try price 300 -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: how do agents decide whom to choose? -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: what insights do you see on this map? -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: double the marketing -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: where should I open? -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: find the best strategy -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: P10 ka matlab kya hai -> [404] Not Found
+
+[http 404] POST /api/v1/projects/null/assistant/ask
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+Q: give me a tour -> [404] Not Found
+
+[http 404] GET /api/v1/projects/null/assistant/facts
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+facts: competitors=undefined pop=undefined baseline_profit=undefined
+[http 404] POST /api/v1/assistant/agent
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+voice agent [404] text="Not Found\n" tools=
+FAIL voice analyst (grounded answers): Error: voice agent returned 404
+[console.error] Failed to load resource: the server responded with a status of 404 ()
+FAIL quick start from one sentence: TimeoutError: locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('Your business idea')
