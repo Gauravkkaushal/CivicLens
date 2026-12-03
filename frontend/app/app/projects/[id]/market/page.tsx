@@ -136,7 +136,7 @@ export default function MarketPage() {
   }
 
   const snap = data?.snapshot;
-  const comps = data?.competitors || [];
+  const comps = useMemo(() => data?.competitors || [], [data?.competitors]);
   const selected = comps.find((c) => c.id === sel) || null;
   const modelComp = baseResult?.competitors.find((c) => c.id === sel);
   const loc = data?.location;

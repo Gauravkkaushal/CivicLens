@@ -1094,7 +1094,6 @@ function Orb({ level, phase, size }: { level: number; phase: Phase; size: number
 
 /** Newer ElevenLabs SDKs require every conversation hook to live inside a ConversationProvider. */
 export default function VoiceDock() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const Provider = ConversationProvider as unknown as ComponentType<{ children: ReactNode }> | undefined;
   if (!Provider) return <VoiceDockInner />;
   return (
