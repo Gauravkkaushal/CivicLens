@@ -93,7 +93,7 @@ Click any agent to inspect its genome, the utility of each option split into cha
 ## 🏗️ Architecture
 
 ```
-Browser ── Next.js 15 (frontend/) ── /api/* proxy ──► FastAPI (backend/)
+Browser ── Next.js 16 (frontend/) ── /api/* proxy ──► FastAPI (backend/)
                                                       ├─ engine/      choice model, ABM, population synthesis, finance,
                                                       │               Monte Carlo, sensitivity, recommendations, field research
                                                       ├─ factors/     615-factor intelligence engine with evidence mapping
