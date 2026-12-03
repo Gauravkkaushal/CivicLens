@@ -100,13 +100,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - name: Typecheck
         run: |
           set -o pipefail
           npx tsc --noEmit 2>&1 | tee tsc.log
-      - name: Lint
+      - name: Lint (zero warnings)
         run: npm run lint
+      - name: Unit tests
+        run: npm test
       - name: Build
         run: |
           set -o pipefail
@@ -115,6 +117,25 @@ jobs:
         if: failure()
         run: |
           for f in tsc.log build.log; do [ -f $f ] && python3 -c "import sys;l=open('$f').read()[-3800:];print('::error title=$f::'+l.replace('%','%25').replace(chr(10),'%0A'))"; done; true
+
+  security:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: pip-audit (backend)
+        run: |
+          pip install pip-audit
+          pip-audit -r backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: npm audit (frontend)
+        working-directory: frontend
+        run: npm audit --audit-level=high
 
   e2e:
     # Full stack in CI: PostGIS + FastAPI + Next.js production build, driven by a real browser.
@@ -157,7 +178,7 @@ jobs:
       - name: Build and start frontend
         working-directory: frontend
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run build
           nohup npm start > ../web.log 2>&1 &
       - name: Wait for services

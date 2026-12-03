@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the business type and location if the problem is in a simulation.
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: Request id
+      description: The X-Request-ID response header from the browser's network tab, if you have it.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Live demo, Docker Compose, Local dev]

@@ -9,9 +9,10 @@ An AI-powered geospatial market simulator: describe any local business, pick any
 your real competitors, and not buying at all.
 
 [![CI](https://github.com/Gauravkkaushal/CivicLens/actions/workflows/ci.yml/badge.svg)](https://github.com/Gauravkkaushal/CivicLens/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Gauravkkaushal/CivicLens/actions/workflows/codeql.yml/badge.svg)](https://github.com/Gauravkkaushal/CivicLens/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688.svg)](https://fastapi.tiangolo.com)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-black.svg)](https://nextjs.org)
 [![PostgreSQL PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-336791.svg)](https://postgis.net/)
 
@@ -158,17 +159,35 @@ API_URL=http://localhost:8000 npm run dev  # Web app at http://localhost:3000
 
 ```bash
 cd backend
-pytest                        # engine, providers, genome, factors, API (with PostGIS)
+pytest                        # engine, providers, genome, factors, security, API (with PostGIS)
 RUN_LIVE=1 pytest -m live -s  # real OpenStreetMap / WorldPop calls
+
+cd ../frontend
+npm test                      # Vitest unit tests (API client, formatting)
+npm run lint && npm run typecheck
 ```
 
-CI runs:
-- Linting with Ruff
-- Alembic migrations up/down/up verification
-- Comprehensive test suite against PostGIS
-- Live-data verification job
-- Frontend typecheck (`tsc --noEmit`) and production build (`npm run build`)
-- Playwright end-to-end journey tests
+CI runs on every push and pull request:
+- Ruff, and Alembic migrations up → down → up against PostGIS
+- 150+ backend tests against a real PostGIS database
+- Live-data verification against OpenStreetMap and WorldPop (informational)
+- Frontend typecheck, lint with zero warnings, unit tests and production build
+- Playwright end-to-end journey through the full stack
+- `pip-audit` and `npm audit`, plus CodeQL for Python and TypeScript; Dependabot keeps dependencies current
+
+---
+
+## 🔐 Security
+
+- Passwords hashed with bcrypt (cost 12); sessions are HS256 JWTs in an `httpOnly`, `SameSite=Lax` cookie
+- Sessions are revocable: changing the password or **Sign out everywhere** (`POST /auth/logout-all`) invalidates every issued token
+- Login is rate-limited per IP and per email (5 failed attempts per 15 minutes), signup and guest creation per IP, and the paid voice endpoints per user
+- Cookie-authenticated writes from another site are refused (Origin check on top of `SameSite`); CORS allows only listed origins, methods and headers
+- Every project query checks ownership and answers 404, so ids cannot be probed
+- The API runs as a non-root user; migrations take a Postgres advisory lock so replicas starting together cannot race
+- Each response carries an `X-Request-ID` that also appears in the server log
+
+Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -194,4 +213,4 @@ Refer to `.env.example` for optional integrations (OpenRouteService, Speko Voice
 - **Routing:** © OSRM / FOSSGIS, openrouteservice by HeiGIT
 - **Map Tiles:** © OpenFreeMap / OpenMapTiles
 
-Distributed under the [MIT License](LICENSE).
+Distributed under the [MIT License](LICENSE). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
