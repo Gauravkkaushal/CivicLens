@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const hasSession = Boolean(req.cookies.get("siq_session")?.value);
   const { pathname, search } = req.nextUrl;
   if ((pathname.startsWith("/app") || pathname.startsWith("/onboarding")) && !hasSession) {
