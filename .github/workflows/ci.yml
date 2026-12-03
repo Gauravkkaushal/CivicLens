@@ -97,7 +97,7 @@ jobs:
       API_URL: http://localhost:8000
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
       - run: npm ci --no-audit --no-fund
@@ -130,7 +130,7 @@ jobs:
         run: |
           pip install pip-audit
           pip-audit -r backend/requirements.txt
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
       - name: npm audit (frontend)
@@ -166,7 +166,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: backend/requirements.txt
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
       - name: Start backend
