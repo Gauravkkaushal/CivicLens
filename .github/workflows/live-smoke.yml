@@ -21,7 +21,7 @@ jobs:
       BASE_URL: https://civiclens-vbuo.onrender.com
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
       - name: Wait for the new deployment
