@@ -31,6 +31,16 @@ def offline_admin_and_routing(request, monkeypatch):
     monkeypatch.setattr(routing, "route_matrix", fake_routes)
 
 
+@pytest.fixture(autouse=True)
+def reset_rate_limits():
+    """Every test starts with empty rate-limit counters (they all share the test client's IP)."""
+    from app.ratelimit import store
+
+    store.clear()
+    yield
+    store.clear()
+
+
 @pytest.fixture(scope="session")
 def migrated_db():
     from alembic import command
