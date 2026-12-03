@@ -1,7 +1,7 @@
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import engine_from_config, pool, text
 
 from app.config import get_settings
 from app.db import Base
@@ -28,12 +28,27 @@ def run_migrations_offline():
         context.run_migrations()
 
 
+# Any constant works; it only has to be the same for every process running migrations.
+MIGRATION_LOCK_ID = 7_351_204_119
+
+
 def run_migrations_online():
     connectable = engine_from_config(config.get_section(config.config_ini_section, {}), prefix="sqlalchemy.", poolclass=pool.NullPool)
     with connectable.connect() as connection:
-        context.configure(connection=connection, target_metadata=target_metadata, include_object=include_object)
-        with context.begin_transaction():
-            context.run_migrations()
+        # Several API replicas start at once and each runs `alembic upgrade head`. A session-level
+        # advisory lock makes them take turns: the first applies the migrations, the rest find nothing to do.
+        is_postgres = connection.dialect.name == "postgresql"
+        if is_postgres:
+            connection.execute(text("SELECT pg_advisory_lock(:id)"), {"id": MIGRATION_LOCK_ID})
+            connection.commit()
+        try:
+            context.configure(connection=connection, target_metadata=target_metadata, include_object=include_object)
+            with context.begin_transaction():
+                context.run_migrations()
+        finally:
+            if is_postgres:
+                connection.execute(text("SELECT pg_advisory_unlock(:id)"), {"id": MIGRATION_LOCK_ID})
+                connection.commit()
 
 
 if context.is_offline_mode():

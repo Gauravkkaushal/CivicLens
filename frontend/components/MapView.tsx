@@ -334,7 +334,7 @@ export default function MapView(props: Props) {
     vis("siq-agents", L.agents);
     vis("siq-activity", L.activity);
     vis("siq-3d-buildings", L.buildings3d);
-  }, [ready, props.layers]);
+  }, [ready, props.layers, props.depth]);
 
   // ---- deck.gl depth layers ----
   useEffect(() => {

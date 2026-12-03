@@ -31,6 +31,8 @@ class User(TimestampMixin, Base):
     name: Mapped[str] = mapped_column(String(120), default="", nullable=False)
     password_hash: Mapped[str] = mapped_column(String(200), nullable=False)
     preferences: Mapped[dict] = mapped_column(JSONB, default=dict, nullable=False)
+    # Bumped on password change and "sign out everywhere"; JWTs carrying an older value are rejected
+    token_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
 
 
 class Project(TimestampMixin, Base):

@@ -9,9 +9,10 @@ snapshot; poll `GET /projects/{id}/snapshots/{sid}` (or pass `?wait=true` to blo
 
 | Method | Path | Notes |
 |---|---|---|
-| POST | /auth/signup · /auth/login · /auth/logout | sets/clears cookie |
+| POST | /auth/signup · /auth/login · /auth/logout | sets/clears cookie. Rate limits: login 10/min per IP and 5 failures per 15 min per email; signup 5/hour and guest 10/hour per IP. Over the limit: `429` with `Retry-After` |
 | GET | /auth/me | |
-| POST | /auth/password | change password |
+| POST | /auth/password | change password; signs out every other session |
+| POST | /auth/logout-all | sign out on every device (revokes all issued tokens) |
 | PUT | /auth/preferences | onboarding answers |
 | DELETE | /auth/account | deletes user and all data |
 | GET | /categories/archetypes · /categories/catalog | public |

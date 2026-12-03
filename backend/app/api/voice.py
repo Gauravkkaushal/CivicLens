@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 
 from ..config import get_settings
 from ..models import User
+from ..ratelimit import enforce
 from ..security import current_user
 
 router = APIRouter(tags=["voice"])
@@ -161,6 +162,7 @@ def parse_sse(raw: str) -> dict:
 
 @router.post("/assistant/agent")
 async def agent(body: AgentIn, user: User = Depends(current_user)):
+    enforce("assistant", user.id)  # each call is a paid LLM request
     s = get_settings()
     context = f"\n\nAbhi user is page pe hai: {body.page}. Project open: {'haan' if body.project_open else 'nahi'}."
     req = {
@@ -194,6 +196,7 @@ def _wav(pcm: bytes, rate: int) -> bytes:
 
 @router.post("/assistant/tts")
 async def tts(body: TtsIn, user: User = Depends(current_user)):
+    enforce("assistant", user.id)  # each call is a paid TTS request
     s = get_settings()
     req = {"text": body.text, "intent": {"language": "hi", "optimizeFor": "latency"}, "voice": s.speko_voice,
            "constraints": {"allowedProviders": {"tts": ["cartesia"]}}}

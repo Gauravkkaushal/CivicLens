@@ -25,18 +25,25 @@ def verify_password(pw: str, hashed: str) -> bool:
         return False
 
 
-def create_token(user_id: str) -> str:
+def create_token(user_id: str, version: int = 0) -> str:
     s = get_settings()
     now = datetime.now(timezone.utc)
-    payload = {"sub": user_id, "iat": int(now.timestamp()), "exp": int((now + timedelta(hours=s.jwt_ttl_hours)).timestamp())}
+    payload = {"sub": user_id, "ver": version, "iat": int(now.timestamp()),
+               "exp": int((now + timedelta(hours=s.jwt_ttl_hours)).timestamp())}
     return jwt.encode(payload, s.jwt_secret, algorithm="HS256")
 
 
-def decode_token(token: str) -> str | None:
+def decode_claims(token: str) -> dict | None:
     try:
-        return jwt.decode(token, get_settings().jwt_secret, algorithms=["HS256"])["sub"]
+        claims = jwt.decode(token, get_settings().jwt_secret, algorithms=["HS256"], options={"require": ["sub", "exp"]})
     except jwt.PyJWTError:
         return None
+    return claims if isinstance(claims.get("sub"), str) else None
+
+
+def decode_token(token: str) -> str | None:
+    claims = decode_claims(token)
+    return claims["sub"] if claims else None
 
 
 def set_session_cookie(response, token: str) -> None:
@@ -54,9 +61,10 @@ def current_user(request: Request, db: Session = Depends(get_db)) -> User:
     auth = request.headers.get("authorization", "")
     if not token and auth.lower().startswith("bearer "):
         token = auth[7:]
-    uid = decode_token(token) if token else None
-    user = db.get(User, uid) if uid else None
-    if user is None:
+    claims = decode_claims(token) if token else None
+    user = db.get(User, claims["sub"]) if claims else None
+    # Tokens issued before a password change or "sign out everywhere" carry an older version
+    if user is None or int(claims.get("ver", 0)) != user.token_version:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not signed in")
     return user
 
