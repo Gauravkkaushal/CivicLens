@@ -2,7 +2,7 @@
 
 Synthetic people are placed on the map in proportion to real population density
 (WorldPop totals distributed over OSM buildings). Each one receives a 615-parameter
-genome (``engine/genome.py``): real-geometry measurements (distance and travel time to
+genome (``engine/genome/``): real-geometry measurements (distance and travel time to
 every mapped business), 16 correlated latent traits conditioned on the agent's age and
 income segment, and 553 generated parameters - hour-by-hour availability, 40 attribute
 importances and 40 minimum expectations, 48 media-channel parameters, price psychology,
