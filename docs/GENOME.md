@@ -1,7 +1,7 @@
 # Agent Genome — 615 parameters per synthetic agent
 
 Every live-market run places **10,000 synthetic agents** at real population density and gives each one a
-**615-parameter genome** (6.15 million parameters per run). Code: `backend/app/engine/genome.py`; tests:
+**615-parameter genome** (6.15 million parameters per run). Code: `backend/app/engine/genome/` (`space.py` feature space, `registry.py` parameters, `model.py` generation and utility); tests:
 `backend/tests/test_genome.py`. Full registry: `GET /api/v1/genome/registry`.
 
 > Agents are synthetic. Their parameters are documented modelling assumptions conditioned on real local
