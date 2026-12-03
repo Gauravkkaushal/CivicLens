@@ -13,7 +13,7 @@ your real competitors, and not buying at all.
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688.svg)](https://fastapi.tiangolo.com)
-[![Next.js 15](https://img.shields.io/badge/Next.js-15-black.svg)](https://nextjs.org)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
 [![PostgreSQL PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-336791.svg)](https://postgis.net/)
 
 [**Live Demo**](https://civiclens-vbuo.onrender.com) · [Methodology](docs/MODEL.md) · [Data Sources](docs/DATA_SOURCES.md) · [Architecture](docs/ARCHITECTURE.md) · [Demo Script](docs/DEMO.md)
@@ -103,7 +103,7 @@ Browser ── Next.js 15 (frontend/) ── /api/* proxy ──► FastAPI (bac
                                                       └─ PostgreSQL + PostGIS (geography columns, GIST indexes)
 ```
 
-**Stack:** Next.js 15, React 19, TypeScript, Tailwind 4, MapLibre GL + deck.gl (3D) · FastAPI, NumPy/SciPy, SQLAlchemy, Alembic · PostgreSQL + PostGIS · Playwright e2e · GitHub Actions CI.
+**Stack:** Next.js 16, React 19, TypeScript, Tailwind 4, MapLibre GL + deck.gl (3D) · FastAPI, NumPy/SciPy, SQLAlchemy, Alembic · PostgreSQL + PostGIS · Playwright e2e · GitHub Actions CI.
 
 ---
 

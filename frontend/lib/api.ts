@@ -49,6 +49,8 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
       const next = encodeURIComponent(window.location.pathname + window.location.search);
       // Clear a stale/expired cookie first so the middleware does not bounce us back.
       await fetch("/api/v1/auth/logout", { method: "POST", credentials: "include" }).catch(() => undefined);
+      // A full page load on purpose: it drops all client state and lets the middleware re-check the cookie
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.href = `/sign-in?next=${next}`;
     }
     throw new ApiError(res.status, messageFrom(body, res.status), fields, body);

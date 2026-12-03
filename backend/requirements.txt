@@ -8,6 +8,6 @@ geoalchemy2==0.21.0
 httpx==0.29.0
 numpy==2.5.5
 scipy==1.18.1
-bcrypt==4.3.0
+bcrypt==5.0.0
 PyJWT==2.15.1
 python-dotenv==1.2.4
