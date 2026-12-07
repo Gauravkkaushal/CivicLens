@@ -1,0 +1,9 @@
+
+> civiclens-web@1.0.0 start
+> next start
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3000
+- Network:       http://10.1.0.113:3000
+✓ Ready in 129ms
+✓ Running next.config.ts took 36ms
